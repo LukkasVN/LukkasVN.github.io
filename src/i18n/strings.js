@@ -31,6 +31,7 @@ export const strings = {
       experienceParagraphs: [
         "I make games independently under Lunvarian Games, the name I release my own projects under, handling the full development cycle on my own: gameplay programming, systems architecture, UI, audio integration, Steamworks setup and everything else that shipping a game requires. I'm currently working on my first commercial game (announcement coming soon).",
         "Along the way I've made game jam titles and prototypes, and published the open-source LVN Gameplay Programming Showcase, with gameplay systems implemented in both Unity and Unreal.",
+        "Outside my own games, I mentored Proxecto Rexuben, a student Mixed Reality project at Politécnico de Lugo, from the ground up to a working prototype for FP Innova, and did a one-month game testing contract on Tenebris Pictura.",
       ],
       studioHead: 'MY INDIE LABEL',
       stats: [
@@ -147,7 +148,7 @@ export const strings = {
       label: 'Perfil',
       heading: 'Sobre mí',
       paragraphs: [
-        'Gameplay programmer reconvertido en desarrollador indie. Construyo mecánicas y sistemas que se sienten responsivos, legibles y divertidos, y ahora los lanzo en mis propios juegos bajo Lunvarian Games.',
+        'Gameplay programmer reconvertido en desarrollador indie. Construyo mecánicas y sistemas que se sienten responsivos, claros y divertidos, y ahora los lanzo en mis propios juegos bajo Lunvarian Games.',
         'Trabajo principalmente en Unity (C#) y Unreal Engine (C++/Blueprints). En los últimos años he creado juegos de game jam, prototipos y 23 sistemas de gameplay open source implementados en ambos motores, y doy clases de desarrollo en Unity y VR a estudiantes.',
         'Disfruto convirtiendo ideas abstractas en sistemas jugables, puliendo la sensación momento a momento y desglosando problemas de gameplay complejos en código limpio y mantenible.',
         'Mi foco principal son mis propios juegos, pero sigo abierto al puesto adecuado de gameplay programming o a colaboraciones remuneradas. Parte de mi trabajo es público, así que no dudes en escribirme si algo te llama la atención.',
@@ -156,6 +157,7 @@ export const strings = {
       experienceParagraphs: [
         'Hago videojuegos de forma independiente bajo Lunvarian Games, el nombre con el que lanzo mis propios proyectos, encargándome de todo el ciclo de desarrollo por mi cuenta: programación de gameplay, arquitectura de sistemas, UI, integración de audio, configuración de Steamworks y todo lo demás que requiere lanzar un juego. Ahora mismo trabajo en mi primer juego comercial (anuncio muy pronto).',
         'Por el camino he hecho juegos de game jam y prototipos, y he publicado el LVN Gameplay Programming Showcase, open source, con sistemas de gameplay implementados tanto en Unity como en Unreal.',
+        'Fuera de mis propios juegos, fui mentor de Proxecto Rexuben, un proyecto de Realidad Mixta de estudiantes del Politécnico de Lugo, guiándolo desde cero hasta un prototipo funcional para FP Innova, y trabajé un mes como tester en Tenebris Pictura.',
       ],
       studioHead: 'MI SELLO INDIE',
       stats: [
