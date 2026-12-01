@@ -1,4 +1,5 @@
 import headshot from '../assets/lucas-headshot.jpg';
+import lunvarianLogo from '../assets/brand/lunvarian-games-logo.png';
 import { coreSkills } from '../data/coreSkills';
 import { useLanguage } from '../i18n/LanguageContext';
 import { strings } from '../i18n/strings';
@@ -33,11 +34,24 @@ export default function Bio() {
                 <span className="v mono">{t.enginesValue}</span>
               </div>
             </div>
+            <div className="titleblock studio-stamp">
+              <div className="titleblock-head mono">{t.studioHead}</div>
+              <div className="studio-stamp-body">
+                <img src={lunvarianLogo} alt="Lunvarian Games logo" />
+                <span className="studio-stamp-name">Lunvarian Games</span>
+              </div>
+            </div>
           </div>
           <div className="bio-text">
             {t.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            <div className="bio-skills">
+              <div className="bio-skills-label mono">{t.experienceLabel}</div>
+              {t.experienceParagraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
             <div className="bio-stats">
               {t.stats.map((stat) => (
                 <div key={stat.label} className="mono">
