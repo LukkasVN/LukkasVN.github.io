@@ -44,24 +44,18 @@ export default function Published() {
               </div>
               <h3>{game.title}</h3>
               <p>{game.description[lang]}</p>
-              {game.href ? (
-                <a
-                  className="published-cta mono"
-                  href={game.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {t.storeCta} ↗
-                </a>
-              ) : (
-                <div className="published-links mono">
-                  {game.links.map((link) => (
-                    <a key={link.label} href={link.href} target="_blank" rel="noreferrer">
-                      {link.label} ↗
-                    </a>
-                  ))}
-                </div>
-              )}
+              <div className="published-links mono">
+                {game.href && (
+                  <a className="published-cta" href={game.href} target="_blank" rel="noreferrer">
+                    {t.storeCta} ↗
+                  </a>
+                )}
+                {game.links?.map((link) => (
+                  <a key={link.label} href={link.href} target="_blank" rel="noreferrer">
+                    {link.label} ↗
+                  </a>
+                ))}
+              </div>
             </div>
           </article>
         </PagedArrows>

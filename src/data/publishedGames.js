@@ -1,20 +1,20 @@
-import mysteryCover from '../assets/published/mystery-cover.jpg';
+import vbboCover from '../assets/published/vbbo-capsule.jpg';
 import bounceItCover from '../assets/published/bounce-it-capsule.jpg';
 
 export const publishedGames = [
   {
-    id: 'mystery',
-    mystery: true,
-    title: '???',
+    id: 'very-busy-business-owner',
+    title: 'Very Busy Business Owner',
     platform: 'Steam',
-    year: { en: 'Coming Soon', es: 'Próximamente' },
-    price: { en: '???', es: '???' },
-    cover: mysteryCover,
+    year: { en: 'Dec 15, 2026', es: '15 dic. 2026' },
+    price: { en: 'Early Access', es: 'Acceso anticipado' },
+    cover: vbboCover,
+    href: 'https://store.steampowered.com/app/5516830/Very_Busy_Business_Owner/',
     description: {
-      en: '?? ????? ???? ??? ?????? ??????, ?????? ????? ??? ???? ?? ??????. ???? ?? ???? ?????.',
-      es: '?? ????? ???? ??? ?????? ??????, ?????? ????? ??? ???? ?? ??????. ???? ?? ???? ?????.',
+      en: "A chaotic first-person management game where you're the only employee: take orders, cook and serve before customers run out of patience, across several businesses at once. Coming to Early Access with a coffee shop and a pizzeria, plus Busy and Cozy modes.",
+      es: 'Un juego de gestión caótico en primera persona en el que eres el único empleado: toma pedidos, cocina y sirve antes de que los clientes pierdan la paciencia, con varios negocios a la vez. Llega en Acceso anticipado con una cafetería y una pizzería, y los modos Busy y Cozy.',
     },
-    links: [{ label: 'X', href: 'https://x.com/LunvarianGames/status/2122422609534931307' }],
+    links: [{ label: 'Trailer', href: 'https://www.youtube.com/watch?v=xf-VqMo3c5w' }],
   },
   {
     id: 'bounce-it',

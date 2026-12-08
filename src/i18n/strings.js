@@ -29,7 +29,7 @@ export const strings = {
       ],
       experienceLabel: 'Experience',
       experienceParagraphs: [
-        "I make games independently under Lunvarian Games, the name I release my own projects under, handling the full development cycle on my own: gameplay programming, systems architecture, UI, audio integration, Steamworks setup and everything else that shipping a game requires. I'm currently working on my first commercial game (announcement coming soon).",
+        "I make games independently under Lunvarian Games, the name I release my own projects under, handling the full development cycle on my own: gameplay programming, systems architecture, UI, audio integration, Steamworks setup and everything else that shipping a game requires. My first commercial game, Very Busy Business Owner, launches in Early Access on Steam on December 15, 2026.",
         "Along the way I've made game jam titles and prototypes, and published the open-source LVN Gameplay Programming Showcase, with gameplay systems implemented in both Unity and Unreal.",
         "Outside my own games, I mentored Proxecto Rexuben, a student Mixed Reality project at Politécnico de Lugo, from the ground up to a working prototype for FP Innova, and did a one-month game testing contract on Tenebris Pictura.",
       ],
@@ -155,7 +155,7 @@ export const strings = {
       ],
       experienceLabel: 'Experiencia',
       experienceParagraphs: [
-        'Hago videojuegos de forma independiente bajo Lunvarian Games, el nombre con el que lanzo mis propios proyectos, encargándome de todo el ciclo de desarrollo por mi cuenta: programación de gameplay, arquitectura de sistemas, UI, integración de audio, configuración de Steamworks y todo lo demás que requiere lanzar un juego. Ahora mismo trabajo en mi primer juego comercial (anuncio muy pronto).',
+        'Hago videojuegos de forma independiente bajo Lunvarian Games, el nombre con el que lanzo mis propios proyectos, encargándome de todo el ciclo de desarrollo por mi cuenta: programación de gameplay, arquitectura de sistemas, UI, integración de audio, configuración de Steamworks y todo lo demás que requiere lanzar un juego. Mi primer juego comercial, Very Busy Business Owner, sale en Acceso anticipado en Steam el 15 de diciembre de 2026.',
         'Por el camino he hecho juegos de game jam y prototipos, y he publicado el LVN Gameplay Programming Showcase, open source, con sistemas de gameplay implementados tanto en Unity como en Unreal.',
         'Fuera de mis propios juegos, fui mentor de Proxecto Rexuben, un proyecto de Realidad Mixta de estudiantes del Politécnico de Lugo, guiándolo desde cero hasta un prototipo funcional para FP Innova, y trabajé un mes como tester en Tenebris Pictura.',
       ],
