@@ -10,7 +10,7 @@ export default function Published() {
   const t = strings[lang].published;
   const { page, totalPages, pageItems, onPrev, onNext } = usePagination(publishedGames, 1);
   const game = pageItems[0];
-  const coverImage = <img src={game.cover} alt={game.mystery ? '' : game.title} loading="lazy" />;
+  const coverImage = <img src={game.cover} alt={game.title} loading="lazy" />;
 
   return (
     <section id="published" className="section">
@@ -18,10 +18,7 @@ export default function Published() {
         <div className="section-label">{t.label}</div>
         <h2>{t.heading}</h2>
         <PagedArrows page={page} totalPages={totalPages} onPrev={onPrev} onNext={onNext}>
-          <article
-            key={game.id}
-            className={`published-entry${game.mystery ? ' is-mystery' : ''}`}
-          >
+          <article key={game.id} className="published-entry">
             {game.href ? (
               <a
                 className="published-cover"

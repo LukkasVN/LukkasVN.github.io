@@ -1,66 +1,16 @@
-import { useEffect, useState } from 'react';
-import { demoReels } from '../data/demoreels';
+import { useEffect, useRef, useState } from 'react';
+import { publishedGames } from '../data/publishedGames';
 import { socials } from '../data/socials';
 import { useLanguage } from '../i18n/LanguageContext';
 import { strings } from '../i18n/strings';
-import baseMobilityGif from '../assets/projects/01-base-mobility.gif';
-import jumpingGif from '../assets/projects/02-jumping.gif';
-import crouchingProningGif from '../assets/projects/03-crouching-proning.gif';
-import slidingGif from '../assets/projects/04-sliding.gif';
-import rollingGif from '../assets/projects/05-rolling.gif';
-import ledgeWalkingGif from '../assets/projects/06-ledge-walking.gif';
-import glidingGif from '../assets/projects/07-gliding.gif';
-import ladderClimbingGif from '../assets/projects/08-ladder-climbing.gif';
-import interactableSystemGif from '../assets/projects/09-interactable-system.gif';
-import dialogueSystemGif from '../assets/projects/10-dialogue-system.gif';
-import triggerPuzzleSystemGif from '../assets/projects/11-trigger-puzzle-system.gif';
-import saveSystemGif from '../assets/projects/12-save-system.gif';
-import textTranslationSystemGif from '../assets/projects/13-text-translation-system.gif';
-import fpControllerInteractablesGif from '../assets/projects/14-fp-controller-interactables.gif';
-import audioManagerGif from '../assets/projects/15-audio-manager.gif';
-import fpFlashlightGif from '../assets/projects/16-fp-flashlight.gif';
-import multifloorElevatorGif from '../assets/projects/17-multifloor-elevator.gif';
-import assetGridVisualizerGif from '../assets/projects/18-asset-grid-visualizer.gif';
-import radioStationManagerGif from '../assets/projects/19-radio-station-manager.gif';
-import objectPlacingSystemGif from '../assets/projects/20-object-placing-system.gif';
-import droppablesSystemGif from '../assets/projects/21-droppables-system.gif';
-import destructiblesSystemGif from '../assets/projects/22-destructibles-system.gif';
+import trailerVideo from '../assets/hero/vbbo-trailer-720.mp4';
+import trailerVideoMobile from '../assets/hero/vbbo-trailer-480.mp4';
+import trailerBackdrop from '../assets/hero/vbbo-trailer-backdrop.mp4';
+import trailerPoster from '../assets/hero/vbbo-trailer-poster.jpg';
 import { socialIcons } from './SocialIcons';
 import './Hero.css';
 
-const showcaseGifs = [
-  baseMobilityGif,
-  jumpingGif,
-  crouchingProningGif,
-  slidingGif,
-  rollingGif,
-  ledgeWalkingGif,
-  glidingGif,
-  ladderClimbingGif,
-  interactableSystemGif,
-  dialogueSystemGif,
-  triggerPuzzleSystemGif,
-  saveSystemGif,
-  textTranslationSystemGif,
-  fpControllerInteractablesGif,
-  audioManagerGif,
-  fpFlashlightGif,
-  multifloorElevatorGif,
-  assetGridVisualizerGif,
-  radioStationManagerGif,
-  objectPlacingSystemGif,
-  droppablesSystemGif,
-  destructiblesSystemGif,
-];
-
-const reel2025 = demoReels.find((reel) => reel.year === '2025');
-const reel2024 = demoReels.find((reel) => reel.year === '2024');
-
-const heroPlaylist = [
-  { id: reel2025.id, type: 'youtube', youtubeId: reel2025.youtubeId },
-  ...showcaseGifs.map((src, i) => ({ id: `showcase-gif-${i + 1}`, type: 'gif', src })),
-  { id: reel2024.id, type: 'youtube', youtubeId: reel2024.youtubeId },
-];
+const latestGame = publishedGames.find((game) => game.id === 'very-busy-business-owner');
 
 export default function Hero() {
   const { lang } = useLanguage();
@@ -100,14 +50,19 @@ export default function Hero() {
           })}
         </div>
         <div className="hero-cta">
-          <a className="btn btn-ghost" href="#projects">
+          <a className="btn game-btn" href="#projects">
             {t.ctaGhost}
           </a>
-          <a className="btn btn-ghost" href="#devlog">
-            {t.ctaDevlog}
-          </a>
-          <a className="btn btn-primary" href="#contact">
+          <a className="btn game-btn" href="#contact">
             {t.ctaPrimary}
+          </a>
+          <a
+            className="btn game-btn game-btn-primary"
+            href={latestGame.href}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t.ctaGame}
           </a>
         </div>
       </div>
@@ -115,68 +70,69 @@ export default function Hero() {
   );
 }
 
-const GIF_SLIDE_DURATION = 14000;
-const VIDEO_SLIDE_DURATION = 60000;
+const SYNC_TOLERANCE = 0.3;
+const MOBILE_QUERY = '(max-width: 760px)';
 
 function HeroVideoBackground() {
-  const [active, setActive] = useState(0);
+  const frameRef = useRef(null);
+  const backdropRef = useRef(null);
   const [ready, setReady] = useState(false);
+  const [isMobile] = useState(() => window.matchMedia(MOBILE_QUERY).matches);
 
   useEffect(() => {
-    const readyTimer = setTimeout(() => setReady(true), 700);
-    return () => clearTimeout(readyTimer);
+    const frame = frameRef.current;
+    const backdrop = backdropRef.current;
+    if (!frame || !backdrop) return undefined;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      frame.pause();
+      backdrop.pause();
+      return undefined;
+    }
+
+    function syncBackdrop() {
+      if (Math.abs(backdrop.currentTime - frame.currentTime) > SYNC_TOLERANCE) {
+        backdrop.currentTime = frame.currentTime;
+      }
+      if (backdrop.paused && !frame.paused) backdrop.play().catch(() => {});
+    }
+
+    frame.addEventListener('timeupdate', syncBackdrop);
+    frame.addEventListener('seeked', syncBackdrop);
+    return () => {
+      frame.removeEventListener('timeupdate', syncBackdrop);
+      frame.removeEventListener('seeked', syncBackdrop);
+    };
   }, []);
 
-  useEffect(() => {
-    const currentSlide = heroPlaylist[active];
-    const duration =
-      currentSlide.type === 'youtube' ? VIDEO_SLIDE_DURATION : GIF_SLIDE_DURATION;
-    const id = setTimeout(() => {
-      setActive((a) => (a + 1) % heroPlaylist.length);
-    }, duration);
-    return () => clearTimeout(id);
-  }, [active]);
+  const activeClass = ready ? ' active' : '';
 
   return (
     <div className="hero-video-bg" aria-hidden="true">
-      {heroPlaylist.map((slide, i) =>
-        slide.type === 'youtube' ? (
-          <iframe
-            key={`backdrop-${slide.id}`}
-            className={`hero-video-backdrop${ready && i === active ? ' active' : ''}`}
-            src={`https://www.youtube-nocookie.com/embed/${slide.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${slide.youtubeId}&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&playsinline=1`}
-            title=""
-            tabIndex="-1"
-            allow="autoplay; encrypted-media"
-          />
-        ) : (
-          <img
-            key={`backdrop-${slide.id}`}
-            className={`hero-video-backdrop${ready && i === active ? ' active' : ''}`}
-            src={slide.src}
-            alt=""
-          />
-        )
-      )}
-      {heroPlaylist.map((slide, i) =>
-        slide.type === 'youtube' ? (
-          <iframe
-            key={slide.id}
-            className={`hero-video-frame${ready && i === active ? ' active' : ''}`}
-            src={`https://www.youtube-nocookie.com/embed/${slide.youtubeId}?autoplay=1&mute=1&loop=1&playlist=${slide.youtubeId}&controls=0&modestbranding=1&rel=0&showinfo=0&iv_load_policy=3&playsinline=1`}
-            title=""
-            tabIndex="-1"
-            allow="autoplay; encrypted-media"
-          />
-        ) : (
-          <img
-            key={slide.id}
-            className={`hero-video-frame${ready && i === active ? ' active' : ''}`}
-            src={slide.src}
-            alt=""
-          />
-        )
-      )}
+      <video
+        ref={backdropRef}
+        className={`hero-video-backdrop${activeClass}`}
+        src={trailerBackdrop}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        tabIndex="-1"
+      />
+      <video
+        ref={frameRef}
+        className={`hero-video-frame${activeClass}`}
+        src={isMobile ? trailerVideoMobile : trailerVideo}
+        poster={trailerPoster}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        tabIndex="-1"
+        onCanPlay={() => setReady(true)}
+      />
       <div className="hero-video-overlay" aria-hidden="true" />
     </div>
   );

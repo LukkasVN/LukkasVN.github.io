@@ -5,7 +5,6 @@ import DemoReels from './components/DemoReels';
 import Projects from './components/Projects';
 import Published from './components/Published';
 import GameJams from './components/GameJams';
-import Devlog from './components/Devlog';
 import Services from './components/Services';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -21,7 +20,6 @@ export default function App() {
       <DemoReels />
       <Projects />
       <GameJams />
-      <Devlog />
       <Services />
       <Contact />
       <Footer />

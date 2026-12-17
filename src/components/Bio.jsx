@@ -52,14 +52,6 @@ export default function Bio() {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
-            <div className="bio-stats">
-              {t.stats.map((stat) => (
-                <div key={stat.label} className="mono">
-                  <span className="n">{stat.n}</span>
-                  {stat.label}
-                </div>
-              ))}
-            </div>
             <div className="bio-skills">
               <div className="bio-skills-label mono">{t.coreSkillsLabel}</div>
               <div className="bio-skills-chips">

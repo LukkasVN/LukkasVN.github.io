@@ -89,28 +89,6 @@
   max-width: 560px;
 }
 
-.bio-stats {
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  gap: 28px;
-  margin-top: 22px;
-  border-top: var(--border-soft);
-  padding-top: 18px;
-}
-
-.bio-stats > div {
-  font-size: 10.5px;
-  color: var(--text-faint);
-}
-
-.bio-stats .n {
-  color: var(--accent-solid);
-  font-size: 20px;
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 600;
-}
-
 .bio-skills {
   margin-top: 22px;
   border-top: var(--border-soft);
@@ -162,8 +140,5 @@
     margin-left: auto;
     margin-right: auto;
     text-align: left;
-  }
-  .bio-stats {
-    grid-template-columns: repeat(2, auto);
   }
 }

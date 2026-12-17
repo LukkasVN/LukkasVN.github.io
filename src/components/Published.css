@@ -98,28 +98,6 @@
   border-color: var(--accent-solid);
 }
 
-.is-mystery .published-body h3,
-.is-mystery .published-body p {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 1px;
-}
-
-.is-mystery .published-body h3 {
-  font-size: 34px;
-  color: var(--accent-contrast);
-}
-
-.is-mystery .published-body p {
-  font-size: 17px;
-  line-height: 1.5;
-  color: var(--text-dim);
-}
-
-.is-mystery .published-price {
-  color: var(--accent-solid);
-}
-
 @media (max-width: 760px) {
   .published-entry {
     grid-template-columns: 1fr;

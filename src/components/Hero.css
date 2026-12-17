@@ -196,46 +196,55 @@
   grid-template-columns: repeat(2, 1fr);
   width: fit-content;
   margin: 0 auto;
-  gap: 14px;
+  gap: 24px 26px;
 }
 
-.hero-cta .btn {
-  font-size: 14px;
-  padding: 15px 26px;
+.hero-cta .game-btn {
+  --game-btn-fill: rgba(68, 89, 138, 0.82);
+  --game-btn-fill-hover: rgba(78, 101, 154, 0.9);
+  --game-btn-edge: rgba(42, 56, 88, 0.9);
+  --game-btn-rim: rgba(51, 69, 109, 0.85);
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  line-height: 1;
+  padding: 12px 28px 11px;
+  min-width: 190px;
   text-align: center;
-  backdrop-filter: blur(6px);
-  transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+  color: #fff;
+  background: var(--game-btn-fill);
+  border: 2px solid var(--game-btn-rim);
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), 0 5px 0 var(--game-btn-edge), 0 10px 18px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 0 rgba(10, 18, 36, 0.55);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s;
 }
 
-.hero-cta .btn-primary {
+.hero-cta .game-btn:hover,
+.hero-cta .game-btn:focus-visible {
+  background: var(--game-btn-fill-hover);
+  transform: translateY(-2px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.16), 0 7px 0 var(--game-btn-edge), 0 14px 22px rgba(0, 0, 0, 0.35);
+}
+
+.hero-cta .game-btn:active {
+  transform: translateY(4px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.1), 0 1px 0 var(--game-btn-edge), 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.hero-cta .game-btn-primary {
+  --game-btn-fill: rgba(111, 147, 226, 0.85);
+  --game-btn-fill-hover: rgba(127, 162, 236, 0.92);
+  --game-btn-edge: rgba(62, 92, 158, 0.92);
+  --game-btn-rim: rgba(76, 109, 180, 0.88);
   grid-column: 1 / -1;
   justify-self: center;
-  padding: 16px 34px;
-  background: linear-gradient(135deg, var(--accent-solid), rgb(var(--navy-rgb)));
-  border-color: var(--accent-solid);
-  color: var(--accent-contrast);
-  box-shadow: 0 6px 18px rgba(74, 130, 196, 0.18);
-}
-
-.hero-cta .btn-primary:hover,
-.hero-cta .btn-primary:focus-visible {
-  background: linear-gradient(135deg, rgb(84, 142, 208), rgb(var(--navy-rgb)));
-  box-shadow: 0 8px 22px rgba(74, 130, 196, 0.24);
-  transform: translateY(-1px);
-}
-
-.hero-cta .btn-ghost {
-  background: rgba(var(--navy-rgb), 0.4);
-  border-color: rgba(74, 130, 196, 0.3);
-  color: var(--text);
-}
-
-.hero-cta .btn-ghost:hover,
-.hero-cta .btn-ghost:focus-visible {
-  background: rgba(var(--navy-rgb), 0.6);
-  border-color: var(--accent-solid);
-  color: var(--accent-solid);
-  transform: translateY(-2px);
+  font-size: 27px;
+  padding: 14px 38px 13px;
+  text-shadow: 0 2px 0 rgba(22, 36, 70, 0.6);
 }
 
 @media (max-width: 760px) {
@@ -264,5 +273,17 @@
   }
   .hero-socials {
     gap: 12px;
+  }
+  .hero-cta {
+    gap: 18px 14px;
+  }
+  .hero-cta .game-btn {
+    font-size: 18px;
+    min-width: 0;
+    padding: 11px 18px 10px;
+  }
+  .hero-cta .game-btn-primary {
+    font-size: 22px;
+    padding: 13px 28px 12px;
   }
 }
